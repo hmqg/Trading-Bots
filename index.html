@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kevin — Trading-Bots Portfolio</title>
+  <meta name="description" content="Mein Portfolio aus Trading-Bots: Strategien, Backtests und Live-Ergebnisse.">
+  <meta name="theme-color" content="#040706">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="nav-logo mono"><span class="g">kevin</span>@bots<span class="muted">:~$</span><span class="caret" aria-hidden="true"></span></a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#about" data-section="about">About</a>
+      <a href="#bots" data-section="bots">Bots</a>
+      <a href="#contact" data-section="contact" class="nav-cta">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <canvas id="matrix" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-content container">
+        <p class="eyebrow mono">&gt; ./portfolio --run</p>
+        <h1 class="glitch" id="heroTitle" data-text="TRADING BOTS" aria-label="Trading Bots">TRADING BOTS</h1>
+        <p class="hero-type mono"><span class="muted">$</span> <span id="typed">Strategie. Testing. Risikomanagement.</span><span class="type-caret" aria-hidden="true">▋</span></p>
+        <div class="hero-actions">
+          <a href="#bots" class="btn btn-primary">Bots ansehen</a>
+          <a href="#contact" class="btn btn-ghost">Kontakt</a>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint mono" aria-label="Weiter nach unten">scroll ↓</a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="about-text reveal">
+          <p class="section-tag mono">// 01 — about</p>
+          <h2>Hi, ich bin Kevin.</h2>
+          <p class="lead">19, Schüler aus Deutschland. Mein Ziel: ein Portfolio aus profitablen Trading-Bots aufbauen.</p>
+          <p>Ich lerne ständig neue Trading-Strategien, teste sie gründlich und setze nur die besten als Bots um. Den Code schreibt größtenteils KI. Mein Job ist der Teil, der am Ende zählt.</p>
+          <div class="focus">
+            <div class="focus-item"><span class="focus-num">01</span><div><strong>Strategie</strong><span>Ideen finden, verstehen und klar definieren.</span></div></div>
+            <div class="focus-item"><span class="focus-num">02</span><div><strong>Testing</strong><span>Backtests, Forward-Tests, ehrliche Zahlen.</span></div></div>
+            <div class="focus-item"><span class="focus-num">03</span><div><strong>Risikomanagement</strong><span>Erst das Risiko begrenzen, dann über Profit reden.</span></div></div>
+          </div>
+        </div>
+
+        <div class="terminal reveal" aria-label="Terminal mit Kurzprofil">
+          <div class="terminal-bar"><span></span><span></span><span></span><em class="mono">kevin@bots: ~</em></div>
+          <div class="terminal-body mono">
+            <div><span class="p">$</span> whoami</div>
+            <div class="out">kevin · 19 · germany</div>
+            <div><span class="p">$</span> cat goal.txt</div>
+            <div class="out">portfolio aus profitablen trading-bots</div>
+            <div><span class="p">$</span> cat focus.txt</div>
+            <div class="out">strategy · testing · risk management</div>
+            <div><span class="p">$</span> git log --author="AI" --oneline | wc -l</div>
+            <div class="out">most of the code <span class="g">✓</span></div>
+            <div><span class="p">$</span> <span class="caret" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTS -->
+    <section class="section" id="bots">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-tag mono">// 02 — bots</p>
+          <h2>Meine Trading-Bots</h2>
+          <p class="muted">Jeder Bot startet als Idee und muss durch den Backtest. Nur was dort besteht, geht weiter.</p>
+          <p class="placeholder-note mono" id="placeholderNote" hidden>⚠ Beispieldaten – werden durch echte Ergebnisse ersetzt.</p>
+        </div>
+
+        <div class="overview reveal" id="overview"></div>
+        <div class="bots-grid reveal" id="botsGrid"></div>
+        <div class="slider-dots" id="sliderDots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-inner glass reveal">
+          <p class="section-tag mono">// 03 — contact</p>
+          <h2>Get in touch</h2>
+          <p class="lead">Interesse an meinen Bots oder einer Zusammenarbeit? Schreib mir.</p>
+          <a class="btn btn-telegram" id="telegramBtn" href="https://t.me/Hmqgx" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.8c-1.1.4-1 2 .1 2.3l4.6 1.4 1.8 5.5c.3.9 1.4 1.2 2.1.5l2.6-2.5 4.8 3.5c.8.6 2 .1 2.2-.9l2.9-15.4c.2-1.1-.9-2-1.6-1.6ZM9.8 14.3l-.5 3.9-1.2-3.8 9.6-6.9-7.9 6.8Z"/></svg>
+            Auf Telegram schreiben
+            <span class="handle" id="telegramHandle">@Hmqgx</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p class="disclaimer">Vergangene Performance ist keine Garantie für zukünftige Ergebnisse. Keine Anlageberatung.</p>
+      <p class="mono">© <span id="year">2026</span> kevin@bots</p>
+    </div>
+  </footer>
+
+  <script src="bots.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
